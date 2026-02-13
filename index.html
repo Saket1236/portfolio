@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saket A. Kulthe | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Space Grotesk', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              dark: '#050505',
+              'dark-lighter': '#0a0a0f',
+              neonBlue: '#00d2ff',
+              neonPurple: '#9d50bb',
+              liquidGlass: 'rgba(255, 255, 255, 0.03)',
+            },
+            animation: {
+              'float': 'float 20s infinite alternate',
+              'float-delayed': 'float 25s infinite alternate-reverse',
+              'pulse-slow': 'pulse 10s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'grid-move': 'grid-move 40s linear infinite',
+              'scanline': 'scanline 8s linear infinite',
+              'glitch': 'glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite',
+              'error-glitch': 'error-glitch 0.15s linear infinite',
+              'type': 'typing 2s steps(20, end), blink .75s step-end infinite',
+              'spin-slow': 'spin 30s linear infinite',
+              'spin-reverse-slow': 'spin 40s linear infinite reverse',
+              'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+              'liquid-blob': 'liquid 15s ease-in-out infinite',
+              'orbit': 'orbit 60s linear infinite',
+              'orbit-reverse': 'orbit 50s linear infinite reverse',
+            },
+            keyframes: {
+              float: {
+                '0%': { transform: 'translate(0, 0) scale(1)' },
+                '33%': { transform: 'translate(5%, 10%) scale(1.05)' },
+                '66%': { transform: 'translate(-10%, 5%) scale(0.95)' },
+                '100%': { transform: 'translate(0, 0) scale(1)' },
+              },
+              liquid: {
+                '0%, 100%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+                '50%': { borderRadius: '30% 60% 70% 40% / 50% 60% 30% 60%' },
+              },
+              'grid-move': {
+                '0%': { transform: 'translateY(0)' },
+                '100%': { transform: 'translateY(100px)' },
+              },
+              'error-glitch': {
+                '0%': { transform: 'translate(0)', textShadow: '2px 0 #ff0000, -2px 0 #00ffff' },
+                '20%': { transform: 'translate(-3px, 2px)', textShadow: '3px 0 #ff0000, -1px 0 #00ffff' },
+                '40%': { transform: 'translate(3px, -2px)', textShadow: '-3px 0 #ff0000, 2px 0 #00ffff', opacity: '0.8' },
+                '60%': { transform: 'translate(-3px, -2px)', textShadow: '2px 0 #ff0000, -3px 0 #00ffff' },
+                '80%': { transform: 'translate(3px, 2px)', textShadow: '-2px 0 #ff0000, 3px 0 #00ffff', opacity: '0.9' },
+                '100%': { transform: 'translate(0)' }
+              },
+              scanline: {
+                '0%': { transform: 'translateY(-100%)' },
+                '100%': { transform: 'translateY(100%)' },
+              },
+              glitch: {
+                '0%': { transform: 'translate(0)' },
+                '20%': { transform: 'translate(-5px, 5px)' },
+                '40%': { transform: 'translate(-5px, -5px)' },
+                '60%': { transform: 'translate(5px, 5px)' },
+                '80%': { transform: 'translate(5px, -5px)' },
+                '100%': { transform: 'translate(0)' },
+              },
+              typing: {
+                from: { width: 0 },
+                to: { width: '100%' }
+              },
+              blink: {
+                'from, to': { borderColor: 'transparent' },
+                '50%': { borderColor: '#00d2ff' }
+              },
+              'pulse-glow': {
+                '0%, 100%': { opacity: 0.3, transform: 'scale(1)' },
+                '50%': { opacity: 0.6, transform: 'scale(1.05)' }
+              },
+              orbit: {
+                '0%': { transform: 'rotate(0deg)' },
+                '100%': { transform: 'rotate(360deg)' }
+              }
+            }
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-padding-top: 5rem; /* Matches header height for offset */
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e1e2e;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #9d50bb;
+      }
+      
+      .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+
+      .glass-card:hover {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .red-glitch-text {
+        color: #ff3333;
+        font-family: 'JetBrains Mono', monospace;
+        letter-spacing: -0.02em;
+        position: relative;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hero-title {
+        text-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        opacity: 0.02;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      .particle {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.3;
+        animation: particle-move var(--duration) linear infinite;
+        animation-delay: var(--delay);
+      }
+
+      @keyframes particle-move {
+        from {
+          transform: translateY(0) translateX(0);
+        }
+        to {
+          transform: translateY(-120vh) translateX(var(--translateX));
+        }
+      }
+
+      .tech-blob {
+        mix-blend-mode: screen;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom": "https://esm.sh/react-dom@^19.2.4",
+    "react-dom/client": "https://esm.sh/react-dom@^19.2.4/client",
+    "lucide-react": "https://esm.sh/lucide-react@^0.564.0",
+    "lottie-react": "https://esm.sh/lottie-react@^2.4.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.41.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-dark text-gray-200 antialiased overflow-x-hidden font-sans">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
